@@ -6,7 +6,7 @@
 It can read settings, posts and plugin data, run WP-CLI and PHP, and build pages, instead of you copying code back and forth.
 The core plugin is free and open source.
 
-**Novamira Pro** (paid add-on, from €49 a year at the time of writing; see [novamira.ai/pro](https://novamira.ai/pro/))
+**Novamira Pro** (paid add-on; novamira.ai lists plans from €69 a year at the time of writing, see [novamira.ai/pro](https://novamira.ai/pro/))
 adds two things this system leans on:
 
 - **Memory between sessions.** Each site keeps its own development log: decisions, fixes, standing rules. Claude reads it at the
