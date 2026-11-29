@@ -36,8 +36,8 @@ Keep this page open; each chapter below walks through one install.
 3. Start **Super Productivity** from the Start menu. A short tour appears; follow it or close it.
 4. Right-click its taskbar icon › **Pin to taskbar**.
 5. **Make it start with Windows** (Obsidian can only talk to SP while SP is running):
-   - Open the **Start** menu, find *Super Productivity*, right-click › **More › Open file location**. A folder opens with the shortcut selected; press **Ctrl+C**.
-   - Press **Win+R**, type `shell:startup`, press **Enter**, and press **Ctrl+V** in the folder that opens.
+    - Open the **Start** menu, find *Super Productivity*, right-click › **More › Open file location**. A folder opens with the shortcut selected; press **Ctrl+C**.
+    - Press **Win+R**, type `shell:startup`, press **Enter**, and press **Ctrl+V** in the folder that opens.
 
 > [!check] Check
 > SP opens on **Today** with an empty list and an **Inbox** project in the left sidebar. Its version (**Settings › General**, bottom of the page) is 19 or newer.

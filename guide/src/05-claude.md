@@ -75,10 +75,10 @@ Log this session.
 ```
 
 7. Within about 15 seconds (while Obsidian is open), these appear:
-   - a **session note** in `70 Sessions`, named `<date> Website build - <title>`, with the outcome, decisions, what was done and next steps;
-   - the **journal** embedded in that note, with your prompts word for word;
-   - a line in the project's **🛠 Ops Log**;
-   - an SP task **🤖 Claude session — <title>** in Demo-Client / website-build, holding the minutes worked.
+    - a **session note** in `70 Sessions`, named `<date> Website build - <title>`, with the outcome, decisions, what was done and next steps;
+    - the **journal** embedded in that note, with your prompts word for word;
+    - a line in the project's **🛠 Ops Log**;
+    - an SP task **🤖 Claude session — &lt;title&gt;** in Demo-Client / website-build, holding the minutes worked.
 
 > [!check] Check
 > Open **00 Command Center**: the session shows under recent sessions, and today's **Work Log** includes the Claude session's minutes.

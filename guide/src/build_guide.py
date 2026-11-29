@@ -6,7 +6,7 @@ import markdown
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "SP+Obsidian Productivity Center - Field Guide.html")
 LOGO = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser("~/kit/SP-Obsidian-Productivity-Center/21CCS-logo.png")
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 DATE = "29 November 2026"
 
 src = "\n\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(HERE, "[0-9][0-9]-*.md"))))
@@ -83,6 +83,7 @@ a{color:var(--teal)}a:hover{color:var(--gold)}
 #side{position:fixed;inset:0 auto 0 0;width:310px;background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:18px 14px 40px;z-index:5}
 #side .brand{display:flex;gap:10px;align-items:center;margin-bottom:10px}#side .brand img{width:52px;height:52px;border-radius:8px}
 #side .brand b{display:block;font-size:15px;line-height:1.25;color:var(--teal-d)}#side .brand small{color:var(--mut);font-size:12px}
+#qn{font-size:12.5px;color:var(--mut);margin:-4px 2px 8px;min-height:1em}mark.hit{background:#ffe27a;color:inherit;border-radius:2px}
 #q{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;margin:6px 0 10px}
 .navpart{margin:14px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .navpart a{color:var(--gold);text-decoration:none}
@@ -122,7 +123,13 @@ JS = r"""
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.code').querySelector('code').innerText;
  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1600)}));
-const q=document.getElementById('q');q.addEventListener('input',()=>{const v=q.value.toLowerCase();document.querySelectorAll('#side li').forEach(li=>{li.style.display=!v||li.textContent.toLowerCase().includes(v)?'':'none'})});
+const q=document.getElementById('q'),qn=document.getElementById('qn'),main=document.querySelector('main');
+const secs=[...document.querySelectorAll('#side li a')].map(a=>{const h=document.getElementById(a.getAttribute('href').slice(1));let t='',n=h&&h.nextElementSibling;while(n&&!/^H[12]$/.test(n.tagName)){t+=' '+n.textContent;n=n.nextElementSibling}return{li:a.parentElement,a,h,text:((h?h.textContent:'')+' '+t).toLowerCase()}});
+function unmark(){main.querySelectorAll('mark.hit').forEach(m=>{m.replaceWith(document.createTextNode(m.textContent))});main.normalize()}
+function markAll(v){if(v.length<3)return;const w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,mark')?NodeFilter.FILTER_REJECT:(n.nodeValue.toLowerCase().includes(v)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP)});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const s=n.nodeValue,l=s.toLowerCase(),f=document.createDocumentFragment();let i=0,j;while((j=l.indexOf(v,i))>=0){f.append(s.slice(i,j));const m=document.createElement('mark');m.className='hit';m.textContent=s.slice(j,j+v.length);f.append(m);i=j+v.length}f.append(s.slice(i));n.replaceWith(f)})}
+let tmr;q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=q.value.trim().toLowerCase();unmark();let k=0;secs.forEach(s=>{const hit=!v||s.text.includes(v);s.li.style.display=hit?'':'none';if(hit&&v)k++});document.querySelectorAll('#side .navpart').forEach(np=>{const ul=np.nextElementSibling;np.style.display=[...ul.children].some(li=>li.style.display!=='none')?'':'none'});qn.textContent=v?(k?k+' chapter'+(k>1?'s':'')+' mention “'+q.value.trim()+'” — press Enter to jump':'No matches'):'';markAll(v)},200)});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const m=main.querySelector('mark.hit');if(m){m.scrollIntoView({block:'center'});}}if(e.key==='Escape'){q.value='';q.dispatchEvent(new Event('input'))}});
 const links=[...document.querySelectorAll('#side li a')];const heads=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'0px 0px -75% 0px'});heads.forEach(h=>h&&io.observe(h));
 const side=document.getElementById('side');document.getElementById('menu').onclick=()=>side.classList.toggle('open');links.forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));
@@ -134,7 +141,7 @@ page = f"""<!DOCTYPE html>
 <link rel="icon" href="{logo}"><style>{CSS}</style></head>
 <body>
 <nav id="side"><div class="brand">{'<img src="'+logo+'" alt="21st Century CommunIT Solutions logo">' if logo else ''}<div><b>SP+Obsidian Productivity Center</b><small>Field Guide · v{VERSION}</small></div></div>
-<input id="q" type="search" placeholder="Find a chapter…" aria-label="Find a chapter">
+<input id="q" type="search" placeholder="Search the guide…" aria-label="Search the guide"><div id="qn" aria-live="polite"></div>
 {''.join(nav)}</nav>
 <button id="menu" type="button">☰ Contents</button>
 <main>
@@ -147,5 +154,8 @@ page = f"""<!DOCTYPE html>
 <footer>SP+Obsidian Productivity Center Field Guide v{VERSION} · © 2026 21st Century CommunIT Solutions · MIT licence ·
 <a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center" target="_blank" rel="noopener">github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center</a></footer>
 </main><script>{JS}</script></body></html>"""
+_ok=["html","head","meta","title","link","style","body","nav","div","b","small","input","ul","li","a","span","button","main","header","img","h1","h2","h3","h4","p","strong","em","code","pre","table","thead","tbody","tr","th","td","ol","blockquote","hr","footer","script","br","mark"]
+_bad=sorted(set(t for t in re.findall(r"<([a-zA-Z][a-zA-Z0-9-]*)",re.sub(r"<script>[\s\S]*?</script>","",page)) if t.lower() not in _ok))
+if _bad: sys.exit("Unescaped tags in the guide body: "+", ".join(_bad))
 open(OUT, "w", encoding="utf-8").write(page)
 print(OUT, len(page), "bytes,", n, "chapters")
