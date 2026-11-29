@@ -6,7 +6,7 @@ Keep this page open; each chapter below walks through one install.
 
 | Software | Download | Notes |
 |---|---|---|
-| Starter kit (vault, plugin, skill, prompts) | [github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases/latest](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases/latest) | Download **SP-Obsidian-Productivity-Center-1.0.0.zip** under *Assets*. |
+| Starter kit (vault, plugin, skill, prompts, this guide) | [Download the kit (ZIP)](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/archive/refs/heads/main.zip) · [the kit's page on GitHub](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center) | The ZIP is always the newest version. |
 | Super Productivity | [super-productivity.com](https://super-productivity.com/) · [GitHub releases](https://github.com/johannesjo/super-productivity/releases/latest) | Windows file: `Super-Productivity-Setup-x64.exe` |
 | Obsidian | [obsidian.md/download](https://obsidian.md/download) | |
 | Claude Desktop | [claude.com/download](https://claude.com/download) | Sign in with your Claude account. |

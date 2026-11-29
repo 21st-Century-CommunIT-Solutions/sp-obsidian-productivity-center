@@ -222,7 +222,7 @@ when every step has run.
 At most once per session, when logging: WebFetch
 `https://raw.githubusercontent.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/main/VERSION`.
 If it is newer than this skill's version (top of this file), tell the user in one line: "A newer
-SP+Obsidian kit (x.y.z) is available — see the repo's Releases page and the Field Guide chapter *Updating*."
+SP+Obsidian kit (x.y.z) is available — download it from github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center and see the Field Guide chapter *Updating the kit and the skill*."
 Don't block on it; skip silently if the page can't be reached.
 
 ## Rules

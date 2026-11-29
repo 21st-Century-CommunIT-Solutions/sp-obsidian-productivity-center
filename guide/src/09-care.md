@@ -43,12 +43,12 @@ Never push this history to GitHub: it's your client records.
 
 ## Updating the kit and the skill {#updating}
 
-New versions are published on the [Releases page](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases).
+New versions are published on [the kit's GitHub page](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center): the file `VERSION` shows the current version and `CHANGELOG.md` what changed. To be told about new versions, sign in to GitHub and click **Watch › Custom › Releases** on that page.
 Claude also checks once per session while logging and tells you in one line when a newer kit exists.
 
 **To update:**
 
-1. Download the new kit ZIP and extract it somewhere temporary (**not** over your vault).
+1. [Download the kit (ZIP)](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/archive/refs/heads/main.zip) again and extract it somewhere temporary (**not** over your vault).
 2. Read `CHANGELOG.md`: it lists what changed and anything to do by hand.
 3. **The Bridge plugin:** quit Obsidian; copy `main.js`, `manifest.json`, `styles.css` from the new
    `vault/My Productivity Center/.obsidian/plugins/sp-obsidian-bridge/` over the same files in **your** vault's

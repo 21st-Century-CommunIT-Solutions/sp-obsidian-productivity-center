@@ -2,8 +2,8 @@
 
 ## Unpack the starter kit and open the vault {#vault}
 
-1. Download **SP-Obsidian-Productivity-Center-1.0.0.zip** from the [Releases page](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases/latest) (under *Assets*).
-2. Right-click the ZIP › **Extract All…** › **Extract**. You get a folder **SP-Obsidian-Productivity-Center** containing:
+1. Download the kit: [**Download the kit (ZIP)**](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/archive/refs/heads/main.zip). (Or open [the kit's GitHub page](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center), click the green **Code** button › **Download ZIP**.)
+2. Right-click the ZIP › **Extract All…** › **Extract**. You get a folder **sp-obsidian-productivity-center-main** containing:
 
 | Folder / file | What it is |
 |---|---|

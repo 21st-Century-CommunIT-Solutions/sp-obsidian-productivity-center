@@ -11,7 +11,7 @@ Information and inquiries (not support): **Cornell D. Green — cornellgreen@com
 
 ## Start here
 
-1. Download the latest **SP-Obsidian-Productivity-Center-x.y.z.zip** from the [Releases page](../../releases/latest) (under *Assets*).
+1. **[Download the kit (ZIP)](https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/archive/refs/heads/main.zip)** (or the green **Code** button › **Download ZIP**).
 2. Extract it and open **`guide/SP+Obsidian Productivity Center - Field Guide.html`** in your browser.
 3. Follow the guide from Chapter 1. It assumes nothing is installed yet and takes about three hours, in short sittings.
 

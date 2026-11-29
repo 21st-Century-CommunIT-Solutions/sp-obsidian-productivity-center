@@ -301,9 +301,9 @@ internal address (<code>127.0.0.1</code>), and Claude reaches your vault through
 </thead>
 <tbody>
 <tr>
-<td>Starter kit (vault, plugin, skill, prompts)</td>
-<td><a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases/latest" target="_blank" rel="noopener">github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases/latest</a></td>
-<td>Download <strong>SP-Obsidian-Productivity-Center-1.0.0.zip</strong> under <em>Assets</em>.</td>
+<td>Starter kit (vault, plugin, skill, prompts, this guide)</td>
+<td><a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download the kit (ZIP)</a> · <a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center" target="_blank" rel="noopener">the kit's page on GitHub</a></td>
+<td>The ZIP is always the newest version.</td>
 </tr>
 <tr>
 <td>Super Productivity</td>
@@ -573,8 +573,8 @@ If you think the token leaked, click <strong>Regenerate Access Token</strong> an
 
 <h2 id="vault"><span class="num">13</span> Unpack the starter kit and open the vault</h2>
 <ol>
-<li>Download <strong>SP-Obsidian-Productivity-Center-1.0.0.zip</strong> from the <a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases/latest" target="_blank" rel="noopener">Releases page</a> (under <em>Assets</em>).</li>
-<li>Right-click the ZIP › <strong>Extract All…</strong> › <strong>Extract</strong>. You get a folder <strong>SP-Obsidian-Productivity-Center</strong> containing:</li>
+<li>Download the kit: <a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/archive/refs/heads/main.zip" target="_blank" rel="noopener"><strong>Download the kit (ZIP)</strong></a>. (Or open <a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center" target="_blank" rel="noopener">the kit's GitHub page</a>, click the green <strong>Code</strong> button › <strong>Download ZIP</strong>.)</li>
+<li>Right-click the ZIP › <strong>Extract All…</strong> › <strong>Extract</strong>. You get a folder <strong>sp-obsidian-productivity-center-main</strong> containing:</li>
 </ol>
 <table>
 <thead>
@@ -1381,11 +1381,11 @@ Never push this history to GitHub: it's your client records.</p>
 <li><strong>Super Productivity:</strong> SP <strong>Settings › Sync &amp; Backup › Import/Export › Browse backups</strong> › pick one › <strong>Restore</strong>. After reinstalling SP, turn the REST API on again and paste the new token into FlowTask.</li>
 </ul>
 <h2 id="updating"><span class="num">35</span> Updating the kit and the skill</h2>
-<p>New versions are published on the <a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/releases" target="_blank" rel="noopener">Releases page</a>.
+<p>New versions are published on <a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center" target="_blank" rel="noopener">the kit's GitHub page</a>: the file <code>VERSION</code> shows the current version and <code>CHANGELOG.md</code> what changed. To be told about new versions, sign in to GitHub and click <strong>Watch › Custom › Releases</strong> on that page.
 Claude also checks once per session while logging and tells you in one line when a newer kit exists.</p>
 <p><strong>To update:</strong></p>
 <ol>
-<li>Download the new kit ZIP and extract it somewhere temporary (<strong>not</strong> over your vault).</li>
+<li><a href="https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download the kit (ZIP)</a> again and extract it somewhere temporary (<strong>not</strong> over your vault).</li>
 <li>Read <code>CHANGELOG.md</code>: it lists what changed and anything to do by hand.</li>
 <li><strong>The Bridge plugin:</strong> quit Obsidian; copy <code>main.js</code>, <code>manifest.json</code>, <code>styles.css</code> from the new
    <code>vault/My Productivity Center/.obsidian/plugins/sp-obsidian-bridge/</code> over the same files in <strong>your</strong> vault's
