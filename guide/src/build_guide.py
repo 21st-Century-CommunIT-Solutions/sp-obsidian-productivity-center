@@ -6,7 +6,7 @@ import markdown
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "SP+Obsidian Productivity Center - Field Guide.html")
 LOGO = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser("~/kit/SP-Obsidian-Productivity-Center/21CCS-logo.png")
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 DATE = "29 November 2026"
 
 src = "\n\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(HERE, "[0-9][0-9]-*.md"))))
@@ -90,23 +90,23 @@ a{color:var(--teal)}a:hover{color:var(--gold)}
 #side ul{list-style:none;margin:0;padding:0}#side li a{display:flex;gap:8px;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
 #side li a:hover,#side li a.on{background:#e8f6f8;color:var(--teal-d)}
 #side .num{min-width:22px;color:var(--mut);font-variant-numeric:tabular-nums}
-main{margin-left:310px;max-width:1020px;padding:0 44px 80px}
-header.hero{margin:0 -44px 10px;padding:44px 44px 34px;background:linear-gradient(120deg,#e6fbfd 0%,#e9fbee 60%,#fff6e3 100%);border-bottom:1px solid var(--line);display:flex;gap:26px;align-items:center}
+main{margin-left:310px;padding:0 32px 80px 44px}
+header.hero{margin:0 -32px 10px -44px;padding:44px 32px 34px 44px;background:linear-gradient(120deg,#e6fbfd 0%,#e9fbee 60%,#fff6e3 100%);border-bottom:1px solid var(--line);display:flex;gap:26px;align-items:center}
 header.hero img{width:120px;height:120px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 header.hero h1{margin:0;font-size:34px;line-height:1.15;color:var(--teal-d)}header.hero p{margin:6px 0 0;color:var(--mut)}
 header.hero .meta{font-size:14px}
 h1.part{margin:64px 0 6px;padding-top:8px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border-top:3px solid var(--gold)}
 h2{margin:34px 0 10px;font-size:26px;line-height:1.25;color:var(--teal-d)}h2 .num{display:inline-block;min-width:38px;height:38px;line-height:38px;text-align:center;border-radius:50%;background:var(--teal);color:#fff;font-size:17px;margin-right:8px;vertical-align:3px}
 h3{margin:26px 0 8px;font-size:19px;color:var(--teal)}
-p,li{max-width:860px}ol,ul{padding-left:24px}li{margin:4px 0}
+ol,ul{padding-left:24px}li{margin:4px 0}
 table{border-collapse:collapse;width:100%;margin:14px 0 18px;background:#fff;font-size:14.5px;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:block;overflow-x:auto}
 th{background:#eef6f8;color:var(--teal-d);text-align:left;font-weight:600}th,td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
 code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:.92em;background:#eef3f6;padding:1px 5px;border-radius:4px}
-.code{margin:12px 0 18px;border-radius:9px;overflow:hidden;border:1px solid #0c1d26;max-width:900px}
+.code{margin:12px 0 18px;border-radius:9px;overflow:hidden;border:1px solid #0c1d26}
 .codebar{display:flex;justify-content:space-between;align-items:center;background:#16323f;color:#bfe9ef;font-size:12.5px;padding:5px 10px}
 .copy{background:var(--gold);color:#fff;border:0;border-radius:5px;padding:3px 12px;font:600 12.5px "Segoe UI",sans-serif;cursor:pointer}.copy.done{background:var(--green)}
 pre{margin:0;background:var(--code);color:#e8f4f7;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.55}pre code{background:none;padding:0;color:inherit}
-.callout{border-left:5px solid var(--teal);background:#fff;border-radius:8px;padding:10px 16px 6px;margin:16px 0;max-width:900px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.callout{border-left:5px solid var(--teal);background:#fff;border-radius:8px;padding:10px 16px 6px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .callout .ct{font-weight:700;margin-bottom:4px}.callout p{margin:6px 0}
 .callout.check{border-color:var(--green);background:#f0fbf3}.callout.tip{border-color:var(--cyan);background:#eefbfd}
 .callout.warning{border-color:var(--gold);background:#fff8e8}.callout.danger{border-color:#d0453b;background:#fff0ef}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-11-29
+- Field Guide: the reading pane now fills the window beside the menu (no fixed width), with a small right margin. Tables, code boxes and notes stretch with it.
+- Nothing else changed: no need to update the vault, plugin or skill.
+
 ## 1.0.1 — 2026-11-29
 - Field Guide: fixed a stray `<title>` in Chapter 22 that stopped the page's scripts (search, Copy buttons) from running.
 - Field Guide: search now looks through the whole guide, highlights matches, and Enter jumps to the first one; empty parts hide while searching.
