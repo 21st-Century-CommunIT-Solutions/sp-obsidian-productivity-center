@@ -1,0 +1,68 @@
+filters:
+  and:
+    - type == "session"
+formulas:
+  hours: 'if(active_minutes, (active_minutes / 60).toFixed(1), "")'
+properties:
+  file.name:
+    displayName: Session
+  claude_project:
+    displayName: Claude Project
+  client:
+    displayName: Client
+  project:
+    displayName: Project
+  active_minutes:
+    displayName: Active min
+  formula.hours:
+    displayName: Hours
+  prompts:
+    displayName: Prompts
+views:
+  - type: table
+    name: Recent sessions
+    order:
+      - date
+      - file.name
+      - claude_project
+      - client
+      - project
+      - active_minutes
+      - prompts
+    sort:
+      - property: started
+        direction: DESC
+    limit: 50
+    summaries:
+      active_minutes: Sum
+  - type: table
+    name: For this note
+    filters:
+      or:
+        - project == this
+        - client == this
+        - projects.contains(this)
+    order:
+      - date
+      - file.name
+      - project
+      - active_minutes
+      - prompts
+    sort:
+      - property: started
+        direction: DESC
+  - type: table
+    name: By Claude Project
+    groupBy:
+      property: note.claude_project
+      direction: ASC
+    order:
+      - date
+      - file.name
+      - project
+      - active_minutes
+    sort:
+      - property: started
+        direction: DESC
+    summaries:
+      active_minutes: Sum

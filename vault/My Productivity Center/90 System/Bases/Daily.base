@@ -1,0 +1,38 @@
+filters:
+  and:
+    - type == "daily"
+formulas:
+  hours: 'if(work_minutes, (work_minutes / 60).toFixed(1), "")'
+properties:
+  file.name:
+    displayName: Day
+  work_minutes:
+    displayName: Minutes tracked
+  formula.hours:
+    displayName: Hours
+views:
+  - type: table
+    name: Last 31 days
+    filters:
+      and:
+        - date >= today() - "31d"
+    order:
+      - file.name
+      - formula.hours
+      - work_minutes
+    sort:
+      - property: date
+        direction: DESC
+    summaries:
+      work_minutes: Sum
+  - type: table
+    name: All days
+    order:
+      - file.name
+      - formula.hours
+      - work_minutes
+    sort:
+      - property: date
+        direction: DESC
+    summaries:
+      work_minutes: Sum

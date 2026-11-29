@@ -1,0 +1,96 @@
+formulas:
+  days_left: if(deadline, ((deadline - today()) / 86400000).round(), "")
+  health: if(!deadline || status == "delivered" || status == "closed" || status == "lost", "", if(deadline < today(), "🔴 overdue", if(deadline - today() <= 604800000, "🟠 due this week", "🟢 on track")))
+  fee_label: if(fee, if(billing == "retainer", "$" + fee + "/mo", "$" + fee), "—")
+  last_touched: file.mtime.relative()
+properties:
+  file.name:
+    displayName: Project
+  client:
+    displayName: Client
+  status:
+    displayName: Status
+  billing:
+    displayName: Billing
+  fee:
+    displayName: Fee ($)
+  deadline:
+    displayName: Deadline
+  sp_tag:
+    displayName: SP tag
+  formula.days_left:
+    displayName: Days left
+  formula.health:
+    displayName: Health
+  formula.fee_label:
+    displayName: Fee
+  formula.last_touched:
+    displayName: Last edited
+views:
+  - type: kanban
+    name: Pipeline
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - active
+      - lead
+      - proposal
+      - prospect
+    order:
+      - file.name
+      - client
+      - formula.fee_label
+      - deadline
+      - formula.health
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status == "active" || status == "on-hold"
+    order:
+      - file.name
+      - client
+      - status
+      - formula.health
+      - deadline
+      - formula.days_left
+      - billing
+      - fee
+      - sp_tag
+    sort:
+      - property: status
+        direction: ASC
+      - property: deadline
+        direction: ASC
+    summaries:
+      fee: Sum
+  - type: table
+    name: All by client
+    groupBy:
+      property: client
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - billing
+      - fee
+      - deadline
+      - formula.last_touched
+    summaries:
+      fee: Sum
+  - type: table
+    name: Client projects
+    filters:
+      and:
+        - client == this
+    order:
+      - file.name
+      - status
+      - formula.health
+      - deadline
+      - formula.fee_label
+      - sp_tag
+    sort:
+      - property: status
+        direction: ASC

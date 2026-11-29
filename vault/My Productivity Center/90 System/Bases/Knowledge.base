@@ -1,0 +1,43 @@
+filters:
+  and:
+    - type == "reference" || type == "meeting"
+properties:
+  file.name:
+    displayName: Note
+  client:
+    displayName: Client
+  project:
+    displayName: Project
+  topic:
+    displayName: Topic
+views:
+  - type: table
+    name: For this note
+    filters:
+      or:
+        - project == this
+        - client == this
+    order:
+      - file.name
+      - type
+      - project
+      - topic
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.name
+        direction: DESC
+    columnSize:
+      note.topic: 754
+  - type: table
+    name: All reference
+    groupBy:
+      property: client
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - project
+      - topic
+      - file.mtime

@@ -1,0 +1,10 @@
+{
+  "id": "sp-obsidian-bridge",
+  "name": "SP+Obsidian Bridge",
+  "version": "1.3.2",
+  "minAppVersion": "1.13.0",
+  "description": "Send project tasks to Super Productivity, start/stop its timer, write an automatic daily Work Log, and file Claude session logs. Part of the SP+Obsidian Productivity Center.",
+  "author": "21st Century CommunIT Solutions (21CCS)",
+  "isDesktopOnly": true,
+  "authorUrl": "https://github.com/21st-Century-CommunIT-Solutions/sp-obsidian-productivity-center"
+}

@@ -1,0 +1,62 @@
+{
+  "data_version": 2,
+  "command_timeout": 10,
+  "templates_folder": "90 System/Templates",
+  "templates_pairs": [],
+  "trigger_on_file_creation_mode": "folder",
+  "auto_jump_to_cursor": true,
+  "jump_to_cursor_after_file_name": false,
+  "shell_path": "",
+  "user_scripts_folder": "",
+  "folder_templates": [
+    {
+      "folder": "10 Clients",
+      "template": "90 System/Templates/Client.md"
+    },
+    {
+      "folder": "20 Projects",
+      "template": "90 System/Templates/Project.md"
+    },
+    {
+      "folder": "40 Meetings",
+      "template": "90 System/Templates/Meeting.md"
+    }
+  ],
+  "file_templates": [],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [
+    {
+      "template": "90 System/Templates/Client.md",
+      "insert_enabled": false,
+      "create_enabled": true
+    },
+    {
+      "template": "90 System/Templates/Project.md",
+      "insert_enabled": false,
+      "create_enabled": true
+    },
+    {
+      "template": "90 System/Templates/Meeting.md",
+      "insert_enabled": false,
+      "create_enabled": true
+    },
+    {
+      "template": "90 System/Templates/Reference.md",
+      "insert_enabled": false,
+      "create_enabled": true
+    },
+    {
+      "template": "90 System/Templates/Insert payment line.md",
+      "insert_enabled": true,
+      "create_enabled": false
+    }
+  ],
+  "startup_templates": [],
+  "intellisense_render": "1",
+  "ignore_folders_on_creation": [
+    {
+      "folder": "90 System"
+    }
+  ]
+}

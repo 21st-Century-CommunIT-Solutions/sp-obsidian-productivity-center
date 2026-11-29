@@ -1,0 +1,42 @@
+filters:
+  and:
+    - type == "client"
+formulas:
+  short_name: 'file.name.replace("Client - ", "")'
+properties:
+  formula.short_name:
+    displayName: Client
+  status:
+    displayName: Status
+  engagement:
+    displayName: Engagement
+  sp_project:
+    displayName: SP project
+  contact:
+    displayName: Contact
+views:
+  - type: cards
+    name: Client cards
+    image: note.color
+    cardSize: 220
+    order:
+      - formula.short_name
+      - status
+      - engagement
+      - contact
+      - sp_project
+    sort:
+      - property: status
+        direction: ASC
+  - type: table
+    name: Client table
+    order:
+      - file.name
+      - status
+      - engagement
+      - contact
+      - email
+      - sp_project
+    groupBy:
+      property: note.status
+      direction: ASC

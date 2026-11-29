@@ -1,0 +1,106 @@
+/* ==========================================================================
+   SP+Obsidian Productivity Center — visual layer for dashboards, client and project notes
+   Uses Obsidian theme variables, so it follows light/dark mode and any theme.
+   Enable: Settings → Appearance → CSS snippets → spo-command-center (toggle on)
+   ========================================================================== */
+
+/* ---- colour vocabulary (one meaning per colour, used everywhere) ---- */
+body {
+  --spo-lead:      #8b95a7;  /* grey   — lead / prospect      */
+  --spo-proposal:  #e0a526;  /* amber  — proposal / pipeline   */
+  --spo-active:    #2fa36b;  /* green  — active / healthy      */
+  --spo-hold:      #8a63d2;  /* purple — on hold / dormant     */
+  --spo-delivered: #3a7bd5;  /* blue   — delivered             */
+  --spo-closed:    #5f6b7a;  /* slate  — closed / former       */
+  --spo-lost:      #d0453b;  /* red    — lost                  */
+  --spo-over:      #d0453b;  /* red    — overdue               */
+  --spo-today:     #ea7a1b;  /* orange — due today             */
+  --spo-soon:      #d9b310;  /* yellow — due within 2 days     */
+  --spo-later:     #2fa36b;  /* green  — later                 */
+}
+
+/* ---- wide pages for dashboards ---- */
+.spo-dashboard { --file-line-width: 1400px; }
+.spo-dashboard .markdown-preview-sizer,
+.spo-dashboard .cm-sizer { max-width: var(--file-line-width) !important; }
+
+/* ---- KPI / summary cards ---- */
+.spo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 6px 0 18px;
+}
+.spo-card {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-left: 4px solid var(--interactive-accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 74px;
+}
+.spo-card.spo-alert   { border-left-color: var(--spo-over); }
+.spo-card.spo-k-active{ border-left-color: var(--spo-active); }
+.spo-card.spo-k-pipe  { border-left-color: var(--spo-proposal); }
+.spo-card.spo-k-money { border-left-color: var(--spo-delivered); }
+.spo-card.spo-k-time  { border-left-color: var(--spo-hold); }
+.spo-card-label { font-size: 0.72em; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.spo-card-value { font-size: 1.45em; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+.spo-card-value p, .spo-card-sub p, .spo-line p { margin: 0; }
+.spo-card-sub { font-size: 0.8em; color: var(--text-muted); margin-top: 2px; }
+.spo-unit { font-size: .6em; font-weight: 500; color: var(--text-muted); margin-left: 2px; }
+.spo-muted { color: var(--text-muted); }
+.spo-line { margin: 4px 0 8px; font-size: .92em; }
+.spo-now { padding: 6px 8px; border-radius: 6px; background: var(--background-secondary); margin-bottom: 8px; }
+
+/* ---- status chips ---- */
+.spo-chip {
+  display: inline-block; padding: 1px 10px; border-radius: 999px;
+  font-size: .78em; font-weight: 600; color: #fff; background: var(--spo-lead);
+  line-height: 1.7; white-space: nowrap;
+}
+.spo-st-prospect, .spo-st-lead { background: var(--spo-lead); }
+.spo-st-proposal              { background: var(--spo-proposal); color: #1d1d1d; }
+.spo-st-active                { background: var(--spo-active); }
+.spo-st-on-hold, .spo-st-dormant { background: var(--spo-hold); }
+.spo-st-delivered             { background: var(--spo-delivered); }
+.spo-st-closed, .spo-st-former{ background: var(--spo-closed); }
+.spo-st-lost                  { background: var(--spo-lost); }
+
+/* ---- urgency flags ---- */
+.spo-flag { font-size: .82em; font-weight: 600; white-space: nowrap; }
+.spo-f-over  { color: var(--spo-over); font-weight: 700; }
+.spo-f-today { color: var(--spo-today); }
+.spo-f-soon  { color: var(--spo-soon); }
+.spo-f-later { color: var(--spo-later); }
+.spo-f-none  { color: var(--text-faint); font-weight: 400; }
+
+/* ---- horizontal bar chart (time by client) ---- */
+.spo-bars { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 16px; }
+.spo-bar-row { display: grid; grid-template-columns: minmax(140px, 22%) 1fr 60px; align-items: center; gap: 10px; }
+.spo-bar-label p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spo-bar-track { background: var(--background-modifier-border); border-radius: 6px; height: 14px; overflow: hidden; }
+.spo-bar { height: 100%; background: linear-gradient(90deg, var(--interactive-accent), var(--spo-delivered)); border-radius: 6px; }
+.spo-bar-value { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: .85em; }
+
+/* ---- tables rendered by Dataview inside our notes ---- */
+.spo-dashboard .dataview.table-view-table,
+.spo-project .dataview.table-view-table,
+.spo-client .dataview.table-view-table { width: 100%; font-size: .92em; }
+.spo-dashboard .dataview.table-view-table td,
+.spo-project .dataview.table-view-table td,
+.spo-client .dataview.table-view-table td { vertical-align: top; padding: 4px 8px; }
+
+/* ---- compact sidebar panel ---- */
+.spo-sidebar { font-size: .86em; }
+.spo-sidebar h5 { margin: 10px 0 4px; }
+.spo-sidebar ul { padding-left: 1.1em; }
+.spo-sidebar li { margin: 2px 0; }
+.spo-sidebar .inline-title { font-size: 1.2em; }
+
+/* ---- project / client note headers ---- */
+.spo-project .callout[data-callout="abstract"],
+.spo-client  .callout[data-callout="abstract"] { margin-top: 0; }
+
+/* ---- generated Work Log block in daily notes ---- */
+.spo-daily .callout[data-callout="summary"] { margin-bottom: 4px; }

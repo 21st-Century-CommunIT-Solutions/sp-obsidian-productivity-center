@@ -1,0 +1,13 @@
+{
+  "enableDataviewJs": true,
+  "enableInlineDataviewJs": false,
+  "enableInlineDataview": true,
+  "prettyRenderInlineFields": true,
+  "prettyRenderInlineFieldsInLivePreview": true,
+  "refreshEnabled": true,
+  "refreshInterval": 2500,
+  "warnOnEmptyResult": false,
+  "taskCompletionTracking": false,
+  "defaultDateFormat": "MMM d, yyyy",
+  "defaultDateTimeFormat": "MMM d, yyyy h:mm a"
+}

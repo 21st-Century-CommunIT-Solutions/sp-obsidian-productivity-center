@@ -1,0 +1,6 @@
+/* SP+Obsidian Bridge status-bar item */
+.sp-obsidian-bridge-status { cursor: pointer; padding: 0 6px; border-radius: 4px; }
+.sp-obsidian-bridge-status:hover { background: var(--background-modifier-hover); }
+.sp-obsidian-bridge-status.sp-obsidian-bridge-tracking { color: var(--color-green); font-weight: 600; }
+.sp-obsidian-bridge-status.sp-obsidian-bridge-idle { color: var(--text-muted); }
+.sp-obsidian-bridge-status.sp-obsidian-bridge-offline { color: var(--text-faint); }
